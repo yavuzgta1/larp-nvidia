@@ -1,6 +1,17 @@
 # Prism
 
+[![Windows preview](https://img.shields.io/github/v/release/yavuzgta1/prism?include_prereleases&label=Windows%20preview)](https://github.com/yavuzgta1/prism/releases)
+[![GPL license](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
+
 Prism is a Windows compatibility build derived from **LARP**, which grew out of **VIctory**. LARP and VIctory provide the foundation that loads the Xbox Series executable and translates its graphics commands and shaders for PC hardware. Prism builds on that work. It reads game files supplied by the player. [LARP source](https://github.com/gamingwithhomie/larp) · [VIctory source](https://github.com/Marvisak/VIctory)
+
+## Quick start for Windows
+
+1. Download the [Windows FULL ZIP](https://github.com/yavuzgta1/prism/releases/download/v0.1.0-preview.5/prism-v0.1.0-preview.5-windows-FULL.zip) and extract the entire archive to a writable folder.
+2. Open the extracted Larp folder and run **configure.cmd**. Select your existing game folder containing **game_scarlett_master.exe**.
+3. Run **series-x.cmd**. A fresh install builds its own cache during play.
+
+[Release notes and known issues](https://github.com/yavuzgta1/prism/releases/tag/v0.1.0-preview.5) · [Portable setup and prepared-cache instructions](packaging/windows/README.txt)
 
 ## What Prism changes
 
@@ -13,6 +24,28 @@ Prism is a Windows compatibility build derived from **LARP**, which grew out of 
 
 In local play, official LARP looked slightly better overall and Prism felt smoother. Those observations came from different sessions. A matched driving route is still needed to quantify the difference. Long stalls, occasional GPU device loss and lighting that changes as traffic passes remain open issues. Repeatable driving below a 50 ms maximum rendered-frame gap is the project target.
 
-## Credits and license
+## Series X profile
 
-Credit for the compatibility layer belongs to the LARP and VIctory contributors. Prism retains their GNU GPL license and upstream project notes. [License](LICENSE) · [Upstream README](README-upstream.md)
+The Windows launcher displays preload progress before frames appear. It shows a count for a prepared pipeline plan. The game window uses the Prism name and retains its live frame statistics.
+
+The Series X profile requests a 2560×1440 scene and resolve, hardware DXR, a 30 FPS title cap and frame generation off. The measured build presented to a 3840×2160 swap chain. A fresh extraction creates its own cache as you play. Instructions for reusing a compatible prepared cache are in the [portable guide](packaging/windows/README.txt).
+
+## Known issues
+
+The GPU device can be lost while driving. Vehicle body lighting can change abruptly as traffic passes. The release includes resource-only NVIDIA Aftermath diagnostics. Loading and frame times depend on the route, driver and cache history.
+
+## Source layout
+
+| Directory | Contents |
+| --- | --- |
+| [apps](apps) | The LARP command-line application used by Prism |
+| [crates](crates) | The Windows compatibility runtime, renderer and shader translation |
+| [shaders](shaders) | Shader sources and replacement materials |
+| [locales](locales) | Runtime translations |
+| [docs](docs) | Setup, controls, configuration and troubleshooting |
+| [packaging/windows](packaging/windows) | Portable launchers, release settings, shader overrides and manifest |
+
+The release source is based on LARP revision `dd8115d42859b1359cc628301d109a28dab9c2eb`. The crate and executable retain their upstream names. Use the pinned Rust toolchain and the upstream [build instructions](README-upstream.md). For the release configuration the Cargo command is `cargo build --release -p larp --features aftermath`. The portable archive includes the runtime dependencies listed in its manifest.
+
+The source is distributed under the [GNU GPL](LICENSE). Upstream credits and third-party notices are in the [LARP README](README-upstream.md) and [portable notices](packaging/windows/licenses).
+

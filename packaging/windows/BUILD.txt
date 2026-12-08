@@ -1,0 +1,10 @@
+PRISM PC local resource-only Windows FULL package
+Base/source revision: dd8115d42859b1359cc628301d109a28dab9c2eb
+Build provenance: isolated resource-only capture with local source overlays
+larp.exe SHA-256: 2FB7EEC528CF809A71E1186C27CB9ACD60CFAA817E2F92004488CAC7B16F5336
+Approved shader files: 155
+NVIDIA Aftermath SHA-256: E119D214ECBC8ABBBE9F3DC4990A77B999E4FD268071E0A1145C25E487CC0DD7
+Prepared plan SHA-256: 261BA47273ECF77A646802F89824FAE6C03C4E9570D0B907D39C2C8E47071C8E
+
+Launcher revision: preview.5 (LARP-style preload bar and Americas | Prism game-window caption).
+The runtime owns the game window title and live statistics.
