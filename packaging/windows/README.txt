@@ -1,4 +1,4 @@
-PRISM PC | Local Windows FULL package | Resource-only Aftermath
+larp-nvidia PC | Local Windows FULL package | Resource-only Aftermath
 
 1. Extract Larp to a writable folder.
 2. Run configure.cmd and select the external game folder containing your
@@ -46,4 +46,4 @@ licenses. The Aftermath SDK and approved shader hashes are in manifest.json.
 
 Startup display
 
-The Windows launcher shows a separate Prism progress bar so it can update before the game produces frames. With a compatible prepared cache it counts distinct pipeline recipes from the preparation log. During stages without a known total it shows a moving bar. The bar closes when the renderer reports that its loading phases have finished. The game window displays Prism and retains the runtime frame statistics.
+The Windows launcher shows a separate larp-nvidia progress bar so it can update before the game produces frames. With a compatible prepared cache it counts distinct pipeline recipes from the preparation log. During stages without a known total it shows a moving bar. The bar closes when the renderer reports that its loading phases have finished. The game window displays larp-nvidia and retains the runtime frame statistics.

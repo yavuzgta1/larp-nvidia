@@ -1,32 +1,32 @@
-# Prism
+# larp-nvidia
 
-[![Windows preview](https://img.shields.io/github/v/release/yavuzgta1/prism?include_prereleases&label=Windows%20preview)](https://github.com/yavuzgta1/prism/releases)
+[![Windows preview](https://img.shields.io/github/v/release/yavuzgta1/larp-nvidia?include_prereleases&label=Windows%20preview)](https://github.com/yavuzgta1/larp-nvidia/releases)
 [![GPL license](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
-Prism is a Windows compatibility build derived from **LARP**, which grew out of **VIctory**. LARP and VIctory provide the foundation that loads the Xbox Series executable and translates its graphics commands and shaders for PC hardware. Prism builds on that work. It reads game files supplied by the player. [LARP source](https://github.com/gamingwithhomie/larp) · [VIctory source](https://github.com/Marvisak/VIctory)
+larp-nvidia is a Windows compatibility build derived from **LARP**, which grew out of **VIctory**. LARP and VIctory provide the foundation that loads the Xbox Series executable and translates its graphics commands and shaders for PC hardware. larp-nvidia builds on that work. It reads game files supplied by the player. [LARP source](https://github.com/gamingwithhomie/larp) · [VIctory source](https://github.com/Marvisak/VIctory)
 
 ## Quick start for Windows
 
-1. Download the [Windows FULL ZIP](https://github.com/yavuzgta1/prism/releases/download/v0.1.0-preview.6/prism-v0.1.0-preview.6-windows-FULL.zip) and extract the entire archive to a writable folder.
+1. Download the [Windows FULL ZIP](https://github.com/yavuzgta1/larp-nvidia/releases) and extract the entire archive to a writable folder.
 2. Open the extracted Larp folder and run **configure.cmd**. Select your existing game folder containing **game_scarlett_master.exe**.
 3. Run **series-x.cmd**. A fresh install builds its own cache during play. The first launch can spend several minutes on one frame while it compiles pipelines. In one RTX 5070 test, waits on the first heavy frame spanned 7 minutes 28 seconds. Keep the portable cache for subsequent runs.
 
-[Release notes and known issues](https://github.com/yavuzgta1/prism/releases/tag/v0.1.0-preview.6) · [Portable setup and prepared-cache instructions](packaging/windows/README.txt)
+[Release notes and known issues](https://github.com/yavuzgta1/larp-nvidia/releases) · [Portable setup and prepared-cache instructions](packaging/windows/README.txt)
 
-## What Prism changes
+## What larp-nvidia changes
 
-- **Pipeline preparation.** Prism can use a recorded plan to prepare selected graphics and compute pipelines during startup. The plan pairs each game pipeline with a cached driver binary. We check whether it is ready when the game first draws with it. A fresh installation can also build its own cache during play.
+- **Pipeline preparation.** larp-nvidia can use a recorded plan to prepare selected graphics and compute pipelines during startup. The plan pairs each game pipeline with a cached driver binary. We check whether it is ready when the game first draws with it. A fresh installation can also build its own cache during play.
 - **Frame pacing.** We measure the longest gap between completed frames on repeatable routes and count gaps above 50, 100, 250 and 500 ms. Driving tests also track whether the CPU submitted the work for a late frame in time. This helps distinguish a compilation wait from a frame that took longer to render on the GPU.
 - **Image quality.** Our reference is the Xbox Series X presentation at a 2560×1440 scene resolution with hardware ray tracing and frame generation off. We compare lighting, shadows, water and texture detail against an accepted capture when testing a pacing change. The Windows output resolution is measured separately.
-- **Windows presentation.** The launcher uses a top-center pipeline progress bar based on LARP’s layout. The intended game caption is **Americas | Prism**, followed by live frame statistics.
+- **Windows presentation.** The launcher uses a top-center pipeline progress bar based on LARP’s layout. The intended game caption is **Americas | larp-nvidia**, followed by live frame statistics.
 
 ## Current status
 
-In local play, official LARP looked slightly better overall and Prism felt smoother. Those observations came from different sessions. A matched driving route is still needed to quantify the difference. Long stalls, occasional GPU device loss and lighting that changes as traffic passes remain open issues. Repeatable driving below a 50 ms maximum rendered-frame gap is the project target.
+In local play, official LARP looked slightly better overall and larp-nvidia felt smoother. Those observations came from different sessions. A matched driving route is still needed to quantify the difference. Long stalls, occasional GPU device loss and lighting that changes as traffic passes remain open issues. Repeatable driving below a 50 ms maximum rendered-frame gap is the project target.
 
 ## Series X profile
 
-The Windows launcher displays preload progress before frames appear. It shows a count for a prepared pipeline plan. The game window uses the Prism name and retains its live frame statistics.
+The Windows launcher displays preload progress before frames appear. It shows a count for a prepared pipeline plan. The game window uses the larp-nvidia name and retains its live frame statistics.
 
 The Series X profile requests a 2560×1440 scene and resolve, hardware DXR, a 60 FPS title cap and 2× DLSS frame generation by default. In options.ini, set frame_generation to 3 for the borderless DLSS profile, or set frame_rate to 30 and frame_generation to off to reproduce the native timing reference. The measured build presented to a 3840×2160 swap chain. A fresh extraction creates its own cache as you play. Instructions for reusing a compatible prepared cache are in the [portable guide](packaging/windows/README.txt).
 
@@ -40,7 +40,7 @@ The GPU device can be lost while driving. Vehicle body lighting can change abrup
 
 | Directory | Contents |
 | --- | --- |
-| [apps](apps) | The LARP command-line application used by Prism |
+| [apps](apps) | The LARP command-line application used by larp-nvidia |
 | [crates](crates) | The Windows compatibility runtime, renderer and shader translation |
 | [shaders](shaders) | Shader sources and replacement materials |
 | [locales](locales) | Runtime translations |

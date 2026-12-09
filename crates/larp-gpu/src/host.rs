@@ -12388,7 +12388,7 @@ impl Meter {
                 }
             }
         }
-        let mut text: Vec<u16> = format!("Americas | Prism {fps:.0} fps {ms:.1} ms/frame {draws:.0} draws/frame").encode_utf16().collect();
+        let mut text: Vec<u16> = format!("Americas | larp-nvidia {fps:.0} fps {ms:.1} ms/frame {draws:.0} draws/frame").encode_utf16().collect();
         text.push(0);
         // Setting the text waits for the window's thread (a title thread,
         // which may not pump for a while), so a thread of ours does it and
@@ -13702,7 +13702,7 @@ fn make_window(width: u32, height: u32) -> windows::core::Result<HWND> {
         CreateWindowExW(
             WINDOW_EX_STYLE(0),
             CLASS,
-            w!("Americas | Prism"),
+            w!("Americas | larp-nvidia"),
             WS_OVERLAPPEDWINDOW | WS_VISIBLE,
             CW_USEDEFAULT,
             CW_USEDEFAULT,

@@ -8,7 +8,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
-namespace Prism {
+namespace LarpNvidia {
     public sealed class StartupState {
         private readonly HashSet<string> planned = new HashSet<string>(StringComparer.Ordinal);
         private readonly HashSet<string> seen = new HashSet<string>(StringComparer.Ordinal);
@@ -72,7 +72,7 @@ namespace Prism {
                 using (var timer = new System.Windows.Forms.Timer())
                 using (var context = new ApplicationContext()) {
                     var state = new StartupState(plan);
-                    form.Text = "Prism"; form.ShowInTaskbar = false;
+                    form.Text = "larp-nvidia"; form.ShowInTaskbar = false;
                     form.FormBorderStyle = FormBorderStyle.None; form.AutoScaleMode = AutoScaleMode.None;
                     form.ClientSize = new Size(377,40); form.StartPosition = FormStartPosition.Manual;
                     form.BackColor = Color.FromArgb(16,18,24);
