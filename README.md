@@ -28,9 +28,9 @@ In local play, official LARP looked slightly better overall and Prism felt smoot
 
 The Windows launcher displays preload progress before frames appear. It shows a count for a prepared pipeline plan. The game window uses the Prism name and retains its live frame statistics.
 
-The Series X profile requests a 2560×1440 scene and resolve, hardware DXR, a 60 FPS title cap and 2? DLSS frame generation by default. In options.ini, set frame_generation to 3 for the borderless DLSS profile, or set frame_rate to 30 and frame_generation to off to reproduce the native timing reference. The measured build presented to a 3840×2160 swap chain. A fresh extraction creates its own cache as you play. Instructions for reusing a compatible prepared cache are in the [portable guide](packaging/windows/README.txt).
+The Series X profile requests a 2560×1440 scene and resolve, hardware DXR, a 60 FPS title cap and 2× DLSS frame generation by default. In options.ini, set frame_generation to 3 for the borderless DLSS profile, or set frame_rate to 30 and frame_generation to off to reproduce the native timing reference. The measured build presented to a 3840×2160 swap chain. A fresh extraction creates its own cache as you play. Instructions for reusing a compatible prepared cache are in the [portable guide](packaging/windows/README.txt).
 
-In a prepared-cache NVIDIA test, 3? mode reached 72.29 displayed FPS from 24.09 original FPS at a stationary sunset viewpoint. A four-second walk from the same save reached 66.14 displayed FPS and a 43.67 ms longest display interval. Windows used independent flip throughout. Picture spacing varied, and high-speed driving needs a longer test.
+In a prepared-cache NVIDIA test, 3× mode reached 72.29 displayed FPS from 24.09 original FPS at a stationary sunset viewpoint. A four-second walk from the same save reached 66.14 displayed FPS and a 43.67 ms longest display interval. Windows used independent flip throughout. Picture spacing varied, and high-speed driving needs a longer test.
 
 ## Known issues
 
