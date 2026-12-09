@@ -1,6 +1,6 @@
 # larp-nvidia
 
-[GitHub repository](https://github.com/yavuzgta1/larp-nvidia) ? [GTAHub mirror](https://git.gtahub.st/yavuzgta/larp-nvidia)
+[GitHub repository](https://github.com/yavuzgta1/larp-nvidia) | [GTAHub mirror](https://git.gtahub.st/yavuzgta/larp-nvidia)
 
 [![GPL license](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
@@ -37,7 +37,7 @@ In a prepared-cache NVIDIA test, 3× mode reached 72.29 displayed FPS from 24.09
 
 ## Measured memory use
 
-On December 9 we sampled the first minute in-world on an RTX 5070 with 12 GB VRAM and 32 GB installed RAM, at native 2560?1440 with hardware RT and frame generation off. The Windows process working set ranged from **22.24 to 22.62 GiB** and private committed memory from **21.30 to 23.13 GiB** across 20 samples. Across 30 NVIDIA driver samples in that same minute, **total dedicated memory used on the GPU was 9.41 to 10.04 GiB**, including the desktop and other applications. These observations come from one development run and do not establish a minimum requirement, a leak, or the cause of a crash.
+On December 9 we sampled the first minute in-world on an RTX 5070 with 12 GB VRAM and 32 GB installed RAM, at native 2560x1440 with hardware RT and frame generation off. The Windows process working set ranged from **22.24 to 22.62 GiB** and private committed memory from **21.30 to 23.13 GiB** across 20 samples. Across 30 NVIDIA driver samples in that same minute, **total dedicated memory used on the GPU was 9.41 to 10.04 GiB**, including the desktop and other applications. These observations come from one development run and do not establish a minimum requirement, a leak, or the cause of a crash.
 
 ## Known issues
 
