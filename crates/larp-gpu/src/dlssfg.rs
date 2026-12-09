@@ -848,6 +848,7 @@ struct Presenting {
     retiring: Vec<(u64, Box<dyn std::any::Any + Send>)>,
     /// The pictures still to show of the title's last frame, with their times.
     waiting: VecDeque<(Instant, Shown)>,
+    first_generated_copy: Option<u64>,
     /// The title's last present, and the time between its presents.
     last: Option<Instant>,
     interval: Duration,
@@ -889,6 +890,7 @@ impl Presenting {
             refused: None,
             retiring: Vec::new(),
             waiting: VecDeque::new(),
+            first_generated_copy: None,
             last: None,
             interval: Duration::from_micros(33_333),
             earlier: None,
@@ -964,6 +966,27 @@ impl Presenting {
     /// Shows one of our pictures: put into the swap chain's buffer on a
     /// list of ours, with the planes over it, then presented.
     fn show(&mut self, host: &Host, shown: Shown) {
+        static AUDIT: OnceLock<bool> = OnceLock::new();
+        let audit = *AUDIT.get_or_init(|| {
+            std::env::var_os("LARP_FG_COPY_FENCE_AUDIT").is_some_and(|v| v == "1")
+        });
+        if audit {
+            match shown {
+                Shown::Generated(0) | Shown::Kept => self.first_generated_copy = None,
+                Shown::Generated(1) => {
+                    if let Some(first_copy) = self.first_generated_copy.take() {
+                        // SAFETY: the presenting state owns this fence.
+                        let completed = unsafe { self.fence.GetCompletedValue() };
+                        if completed != u64::MAX {
+                            tracing::info!(first_copy, completed,
+                                first_ready = completed >= first_copy,
+                                "frame generation: first copy before second copy submission");
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
         let Some(pictures) = self.pictures.clone() else { return };
         let source = match shown {
             Shown::Kept => &pictures.kept,
@@ -1020,6 +1043,9 @@ impl Presenting {
             self.retire(Box::new(panel));
         }
         if ran {
+            if audit && shown == Shown::Generated(0) {
+                self.first_generated_copy = Some(self.sent);
+            }
             self.present(shown);
         }
     }
@@ -1679,12 +1705,50 @@ pub(crate) fn present(
     GENERATED[generator.index()].fetch_add(u64::from(each), Relaxed);
     // The first generated frame now; the others and the title's own at
     // even steps of its frame time.
+    let previous_copy = p.sent;
     p.show(host, Shown::Generated(0));
-    let step = p.interval / (each + 1);
-    for k in 1..each {
-        p.waiting.push_back((now + step * k, Shown::Generated(k as usize)));
+    // Best-effort experiment: queued GPU work can consume the whole spacing
+    // interval before the first generated picture has even been copied.
+    static PACE_AFTER_COPY: OnceLock<bool> = OnceLock::new();
+    let after_copy = *PACE_AFTER_COPY.get_or_init(|| {
+        std::env::var_os("LARP_FG_PACE_AFTER_COPY").is_some_and(|value| value == "1")
+    });
+    let mut pace_from = now;
+    if after_copy && p.sent > previous_copy {
+        let started = Instant::now();
+        let deadline = started + p.interval.min(Duration::from_millis(50));
+        loop {
+            // SAFETY: the host owns this fence and signals it behind the display copy.
+            let completed = unsafe { p.fence.GetCompletedValue() };
+            if completed == u64::MAX || Instant::now() >= deadline {
+                break;
+            }
+            if completed >= p.sent {
+                pace_from = Instant::now();
+                break;
+            }
+            std::thread::sleep(Duration::from_micros(200));
+        }
+        tracing::debug!(target: "larp_gpu::frame", first_copy = p.sent,
+            waited_us = started.elapsed().as_micros() as u64,
+            rescheduled = pace_from != now, "frame generation: first copy pacing wait");
     }
-    p.waiting.push_back((now + step * each, Shown::Kept));
+    // The next title present discards pending interpolated pictures. The GPU
+    // wait already used part of this frame's budget.
+    static REMAINING_INTERVAL: OnceLock<bool> = OnceLock::new();
+    let remaining = *REMAINING_INTERVAL.get_or_init(|| {
+        std::env::var_os("LARP_FG_REMAINING_INTERVAL").is_some_and(|value| value == "1")
+    });
+    let budget = if remaining && each > 1 && pace_from > now {
+        p.interval.saturating_sub(pace_from.duration_since(now))
+    } else {
+        p.interval
+    };
+    let step = budget / (each + 1);
+    for k in 1..each {
+        p.waiting.push_back((pace_from + step * k, Shown::Generated(k as usize)));
+    }
+    p.waiting.push_back((pace_from + step * each, Shown::Kept));
     drop(presenting);
     WAITING.notify_one();
     true
