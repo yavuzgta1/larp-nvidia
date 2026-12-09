@@ -1,13 +1,16 @@
 # larp-nvidia
 
-[![Windows preview](https://img.shields.io/github/v/release/yavuzgta1/larp-nvidia?include_prereleases&label=Windows%20preview)](https://github.com/yavuzgta1/larp-nvidia/releases)
+[GitHub repository](https://github.com/yavuzgta1/larp-nvidia) ? [GTAHub mirror](https://git.gtahub.st/yavuzgta/larp-nvidia)
+
 [![GPL license](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
 larp-nvidia is a Windows compatibility build derived from **LARP**, which grew out of **VIctory**. LARP and VIctory provide the foundation that loads the Xbox Series executable and translates its graphics commands and shaders for PC hardware. larp-nvidia builds on that work. It reads game files supplied by the player. [LARP source](https://github.com/gamingwithhomie/larp) · [VIctory source](https://github.com/Marvisak/VIctory)
 
 ## Quick start for Windows
 
-1. Download the [Windows FULL ZIP](https://github.com/yavuzgta1/larp-nvidia/releases) and extract the entire archive to a writable folder.
+The renamed source is available now. Once a tested Windows FULL archive appears on the releases page, use these steps.
+
+1. Extract the entire archive to a writable folder.
 2. Open the extracted Larp folder and run **configure.cmd**. Select your existing game folder containing **game_scarlett_master.exe**.
 3. Run **series-x.cmd**. A fresh install builds its own cache during play. The first launch can spend several minutes on one frame while it compiles pipelines. In one RTX 5070 test, waits on the first heavy frame spanned 7 minutes 28 seconds. Keep the portable cache for subsequent runs.
 
@@ -31,6 +34,10 @@ The Windows launcher displays preload progress before frames appear. It shows a 
 The Series X profile requests a 2560×1440 scene and resolve, hardware DXR, a 60 FPS title cap and 2× DLSS frame generation by default. In options.ini, set frame_generation to 3 for the borderless DLSS profile, or set frame_rate to 30 and frame_generation to off to reproduce the native timing reference. The measured build presented to a 3840×2160 swap chain. A fresh extraction creates its own cache as you play. Instructions for reusing a compatible prepared cache are in the [portable guide](packaging/windows/README.txt).
 
 In a prepared-cache NVIDIA test, 3× mode reached 72.29 displayed FPS from 24.09 original FPS at a stationary sunset viewpoint. A four-second walk from the same save reached 66.14 displayed FPS and a 43.67 ms longest display interval. Windows used independent flip throughout. Picture spacing varied, and high-speed driving needs a longer test.
+
+## Measured memory use
+
+On December 9 we sampled the first minute in-world on an RTX 5070 with 12 GB VRAM and 32 GB installed RAM, at native 2560?1440 with hardware RT and frame generation off. The Windows process working set ranged from **22.24 to 22.62 GiB** and private committed memory from **21.30 to 23.13 GiB** across 20 samples. Across 30 NVIDIA driver samples in that same minute, **total dedicated memory used on the GPU was 9.41 to 10.04 GiB**, including the desktop and other applications. These observations come from one development run and do not establish a minimum requirement, a leak, or the cause of a crash.
 
 ## Known issues
 
