@@ -9,7 +9,7 @@ Prism is a Windows compatibility build derived from **LARP**, which grew out of 
 
 1. Download the [Windows FULL ZIP](https://github.com/yavuzgta1/prism/releases/download/v0.1.0-preview.6/prism-v0.1.0-preview.6-windows-FULL.zip) and extract the entire archive to a writable folder.
 2. Open the extracted Larp folder and run **configure.cmd**. Select your existing game folder containing **game_scarlett_master.exe**.
-3. Run **series-x.cmd**. A fresh install builds its own cache during play.
+3. Run **series-x.cmd**. A fresh install builds its own cache during play. The first launch can spend several minutes on one frame while it compiles pipelines. In one RTX 5070 test, waits on the first heavy frame spanned 7 minutes 28 seconds. Keep the portable cache for subsequent runs.
 
 [Release notes and known issues](https://github.com/yavuzgta1/prism/releases/tag/v0.1.0-preview.6) · [Portable setup and prepared-cache instructions](packaging/windows/README.txt)
 
