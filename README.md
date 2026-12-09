@@ -7,11 +7,11 @@ Prism is a Windows compatibility build derived from **LARP**, which grew out of 
 
 ## Quick start for Windows
 
-1. Download the [Windows FULL ZIP](https://github.com/yavuzgta1/prism/releases/download/v0.1.0-preview.5/prism-v0.1.0-preview.5-windows-FULL.zip) and extract the entire archive to a writable folder.
+1. Download the [Windows FULL ZIP](https://github.com/yavuzgta1/prism/releases/download/v0.1.0-preview.6/prism-v0.1.0-preview.6-windows-FULL.zip) and extract the entire archive to a writable folder.
 2. Open the extracted Larp folder and run **configure.cmd**. Select your existing game folder containing **game_scarlett_master.exe**.
 3. Run **series-x.cmd**. A fresh install builds its own cache during play.
 
-[Release notes and known issues](https://github.com/yavuzgta1/prism/releases/tag/v0.1.0-preview.5) · [Portable setup and prepared-cache instructions](packaging/windows/README.txt)
+[Release notes and known issues](https://github.com/yavuzgta1/prism/releases/tag/v0.1.0-preview.6) · [Portable setup and prepared-cache instructions](packaging/windows/README.txt)
 
 ## What Prism changes
 
@@ -28,7 +28,9 @@ In local play, official LARP looked slightly better overall and Prism felt smoot
 
 The Windows launcher displays preload progress before frames appear. It shows a count for a prepared pipeline plan. The game window uses the Prism name and retains its live frame statistics.
 
-The Series X profile requests a 2560×1440 scene and resolve, hardware DXR, a 30 FPS title cap and frame generation off. The measured build presented to a 3840×2160 swap chain. A fresh extraction creates its own cache as you play. Instructions for reusing a compatible prepared cache are in the [portable guide](packaging/windows/README.txt).
+The Series X profile requests a 2560×1440 scene and resolve, hardware DXR, a 60 FPS title cap and 2? DLSS frame generation by default. In options.ini, set frame_generation to 3 for the borderless DLSS profile, or set frame_rate to 30 and frame_generation to off to reproduce the native timing reference. The measured build presented to a 3840×2160 swap chain. A fresh extraction creates its own cache as you play. Instructions for reusing a compatible prepared cache are in the [portable guide](packaging/windows/README.txt).
+
+In a prepared-cache NVIDIA test, 3? mode reached 72.29 displayed FPS from 24.09 original FPS at a stationary sunset viewpoint. A four-second walk from the same save reached 66.14 displayed FPS and a 43.67 ms longest display interval. Windows used independent flip throughout. Picture spacing varied, and high-speed driving needs a longer test.
 
 ## Known issues
 

@@ -1,4 +1,4 @@
-﻿param(
+param(
     [switch]$Intro,
     [switch]$SeriesS,
     [string]$GameDir,
@@ -21,8 +21,8 @@ if (!(Test-Path -LiteralPath $gameExe -PathType Leaf)) { throw "Game executable 
 $gameExe = (Resolve-Path -LiteralPath $gameExe).ProviderPath
 
 $settings = @{
-    frame_rate = '30'; stream_budget = 'default'; resolution = '2560x1440';
-    scene_scale = '1.0'; upscaler = 'dlss'; frame_generation = 'off'
+    frame_rate = '60'; stream_budget = 'default'; resolution = '2560x1440';
+    scene_scale = '1.0'; upscaler = 'dlss'; frame_generation = '2'
 }
 foreach ($line in (Get-Content -LiteralPath (Join-Path $here 'options.ini'))) {
     $entry = ($line -replace '[;#].*$', '').Trim()
@@ -34,7 +34,7 @@ foreach ($line in (Get-Content -LiteralPath (Join-Path $here 'options.ini'))) {
 if ($settings.frame_rate -notin '30','40','60' -or $settings.stream_budget -notmatch '^(default|[1-9][0-9]{0,6})$' -or
     $settings.resolution -notmatch '^[1-9][0-9]{2,4}x[1-9][0-9]{2,4}$' -or
     $settings.scene_scale -notmatch '^(0\.[0-9]+|1(\.0+)?)$' -or
-    $settings.upscaler -notin 'dlss','fsr' -or $settings.frame_generation -ne 'off') {
+    $settings.upscaler -notin 'dlss','fsr' -or $settings.frame_generation -notin 'off','2','3') {
     throw 'Invalid portable render settings in options.ini.'
 }
 
@@ -72,6 +72,14 @@ $runtime = [ordered]@{
     LARP_TRACE_NATIVE_BINDINGS = '1'
     LARP_TRACE_PSO_HITCH_MS = '25'
     LARP_LOG = 'info,larp_hle::modules::gameinput::script=debug,larp_gpu::frame=trace,larp_gpu::rt=debug,larp_gpu::dlss=debug,larp_gpu::pipeline::make=debug,larp_gpu::aftermath=debug'
+}
+if ($settings.frame_generation -ne 'off') {
+    $runtime['LARP_FRAME_GENERATOR'] = 'dlss'
+}
+if ($settings.frame_generation -eq '3') {
+    $runtime['LARP_DISPLAY_MODE'] = 'borderless'
+    $runtime['LARP_FG_PACE_AFTER_COPY'] = '1'
+    $runtime['LARP_FG_REMAINING_INTERVAL'] = '1'
 }
 $cacheMode = 'on-demand'
 if ($PreparedCache) {

@@ -6,11 +6,14 @@ PRISM PC | Local Windows FULL package | Resource-only Aftermath
 3. Run series-x.cmd. The launcher creates data, cache and logs under Larp.
    The game installation stays in its existing folder.
 
-The executable and 155 shader files match the manual Series X resource-capture
-run. The launch defaults request 2560x1440 scene and DLSS resolve, scale 1.0,
-30 FPS, hardware DXR, frame generation off and resource-only Aftermath. The
-capture used legacy 3840x2160 DXGI presentation. Series S is available through
-series-s.cmd. Only the Series X configuration is pinned to the capture.
+Series X starts with a 60 FPS title cap, a 2560x1440 scene and DLSS resolve,
+scale 1.0, hardware DXR and 2x DLSS frame generation. Edit frame_generation
+in options.ini to select off, 2 or 3. Mode 3 uses a borderless window and requests two generated
+pictures per original. The visible rate depends on rendering speed and presentation.
+Use frame_rate = 30 and frame_generation = off for native frame-time tests.
+
+The previous resource-capture run used the same 155 shader files and a
+3840x2160 DXGI swap chain. Series S is available through series-s.cmd.
 
 Cold cache and prepared capture
 
