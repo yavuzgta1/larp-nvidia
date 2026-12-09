@@ -41,7 +41,7 @@ On December 9 we sampled the first minute in-world on an RTX 5070 with 12 GB VRA
 
 ## Known issues
 
-At the gas-station storefront, the shop windows and wall can shimmer while the character stands still with frame generation off. The reflected window showed more temporal variation than the sampled upper wall. The GPU device can be lost while driving. Vehicle body lighting can change abruptly as traffic passes. The release includes resource-only NVIDIA Aftermath diagnostics. Loading and frame times depend on the route, driver and cache history.
+At the gas-station storefront, the shop windows and wall can shimmer while the character stands still with frame generation off. The reflected window showed more temporal variation than the sampled upper wall. Shadows near the tires of moving vehicles can also fluctuate with frame generation off. The GPU device can be lost while driving. Vehicle body lighting can change abruptly as traffic passes. The release includes resource-only NVIDIA Aftermath diagnostics. Loading and frame times depend on the route, driver and cache history.
 
 ## Source layout
 
