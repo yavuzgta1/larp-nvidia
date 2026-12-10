@@ -8,7 +8,7 @@ larp-nvidia is a Windows compatibility build derived from **LARP**, which grew o
 
 ## Player-tested Windows 2x profile
 
-The v0.2.0-minixs2x.1 prerelease packages the original MiniXS v2.1.1 executable with the 1440p RT and DLSS Quality K 2x profile tested on an RTX 5070. Extract the ZIP and run **Play-2x.cmd**. The matching upstream source, installation details, memory observations and remaining visual issues accompany the download. [Windows prerelease](https://github.com/yavuzgta1/larp-nvidia/releases/tag/v0.2.0-minixs2x.1) and [profile details](packaging/windows/minixs-2x/README.md).
+The v0.2.0-minixs2x.2 prerelease packages the original MiniXS v2.1.1 executable with the player’s preferred native 1440p DLAA K profile, hardware RT and NVIDIA 2× frame generation. The storefront test verified the in-world render size, output size and NGX configuration. Window edges can still shimmer or appear soft. Extract the ZIP and run **Play-2x.cmd**. [Windows DLAA prerelease](https://github.com/yavuzgta1/larp-nvidia/releases/tag/v0.2.0-minixs2x.2) · [Previous Quality prerelease](https://github.com/yavuzgta1/larp-nvidia/releases/tag/v0.2.0-minixs2x.1) · [Profile details](packaging/windows/minixs-2x/README.md).
 
 ## Quick start for Windows
 

@@ -31,7 +31,7 @@ if ($game.PSIsContainer -or $game.Name -ne 'game_scarlett_master.exe') {
     throw 'Select game_scarlett_master.exe from your game directory.'
 }
 $runtime = Join-Path $env:LOCALAPPDATA 'victory/nvidia-sdk/Streamline/bin/x64'
-$playArgs = @('play', $game.FullName, '--res', '2560x1440', '--dlss', 'quality',
+$playArgs = @('play', $game.FullName, '--res', '2560x1440', '--dlss', 'dlaa',
     '--fg-type', 'dlss', '--framegen', '2', '--fps', '60',
     '--set', 'LARP_HW_RT=1', '--set', 'VICTORY_HW_RT=1',
     '--set', "LARP_DLSS_PATH=$runtime", '--set', 'LARP_DLSS_PRESET=K')
