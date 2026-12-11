@@ -2,7 +2,7 @@
 
 Play from your own Xbox Series game files on Windows x64. The launcher detects your graphics adapter, sets up the runtime components for your profile, and remembers your game and save locations.
 
-[Download for Windows](https://github.com/yavuzgta1/larp-nvidia/releases/tag/v0.3.0-storefront.2) · [GTAHub mirror](https://git.gtahub.st/yavuzgta/larp-nvidia/releases/tag/v0.3.0-storefront.2)
+[Download for Windows](https://github.com/yavuzgta1/larp-nvidia/releases/tag/v0.3.0) · [GTAHub mirror](https://git.gtahub.st/yavuzgta/larp-nvidia/releases/tag/v0.3.0)
 
 ## Set up and play
 
@@ -24,14 +24,18 @@ Play from your own Xbox Series game files on Windows x64. The launcher detects y
 | Frame generation | Off by default, with 2× and 3× options | Off |
 | Frame rate cap | 60 FPS by default | 60 FPS by default |
 
-Automatic selects the RTX profile when it detects an NVIDIA RTX adapter and Compatibility otherwise. You can select either profile manually. The in-game compilation indicator uses black and white.
+Automatic selects the RTX profile when it detects an NVIDIA RTX adapter and Compatibility otherwise. You can select either profile manually.
+
+## Renderer
+
+This release uses the MiniXS-derived renderer at revision `195d37e`. Its RTX profile was tested at the nighttime storefront, where reconstructing 1440p to 4K improved the appearance of window edges. The renderer includes guarded DXR meshlet decoding, checks on overlapping alias allocations, and a memory-pressure limit for background pipeline workers.
 
 ## Performance
 
-The previous storefront build reached **23.3–27.0 rendered FPS** across five warm-cache samples on an RTX 5070 with the RTX profile and frame generation off. The longest interval between presents was **56.2 ms** across 664 frames. A steady 60 rendered FPS is still a development target. First-run compilation, driving hitches, and shimmer on fine window trim remain known issues. Players have also reported overly bright outdoor sprinkler spray. Its cause is under investigation.
+This renderer reached **23.3–27.0 rendered FPS** across five warm-cache samples on an RTX 5070 with the RTX profile and frame generation off. The longest interval between presents was **56.2 ms** across 664 frames. At 27.0 FPS the process used 9.92 GiB of RAM (working set), 22.67 GiB of private commit, and 9,283 MB of dedicated video memory on that system. A steady 60 rendered FPS is still a development target. First-run compilation, driving hitches, and shimmer on fine window trim remain known issues. Some outdoor sprinkler droplets can flash white. Extended driving and crash rates still need verification.
 
 ## Source and credits
 
-The Windows ZIP includes the launcher source. The separate renderer source ZIP corresponds to the bundled MiniXS executable. Earlier Windows downloads remain available. [Previous storefront release](https://github.com/yavuzgta1/larp-nvidia/releases/tag/v0.3.0-storefront.1)
+The Windows ZIP includes the launcher source. The separate renderer source ZIP corresponds to the bundled MiniXS executable. Earlier Windows downloads remain available. [Previous prereleases](https://github.com/yavuzgta1/larp-nvidia/releases)
 
 larp-nvidia builds on VIctory, LARP and MiniXS. [VIctory](https://github.com/Marvisak/VIctory) · [LARP](https://github.com/gamingwithhomie/larp) · [MiniXS](https://github.com/Androtim/MiniXS)

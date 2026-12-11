@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [string]$GamePath,
     [string]$DataDirectory,
@@ -10,7 +10,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $exe = Join-Path $PSScriptRoot 'MiniXS.exe'
-$expected = 'A6C577D18A1D5AD00DE75D523607B3A917B67CE22394CFF01C14517563C0D816'
+$expected = '2FC4898D57BB6D106933203A9AB7858AAD5112E2A599AA22A8333ABF54FDB697'
 if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ne $expected) {
     throw 'MiniXS.exe differs from the tested storefront release.'
 }
