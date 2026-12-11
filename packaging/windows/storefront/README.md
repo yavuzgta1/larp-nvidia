@@ -1,30 +1,31 @@
 # larp-nvidia for Windows
 
-Play from your own Xbox Series game files on Windows x64. The launcher detects your graphics adapter, sets up the runtime components for your profile, and remembers your game and save locations.
+Run your own Xbox Series game files on Windows x64. The launcher lets you configure the renderer, install graphics components and select your local save directory.
 
-[Download for Windows](https://github.com/yavuzgta1/larp-nvidia/releases/tag/v0.3.0) · [GTAHub mirror](https://git.gtahub.st/yavuzgta/larp-nvidia/releases/tag/v0.3.0)
+[Windows v0.3.1 launcher prerelease](https://github.com/yavuzgta1/larp-nvidia/releases/tag/v0.3.1) · [GTAHub mirror](https://git.gtahub.st/yavuzgta/larp-nvidia/releases/tag/v0.3.1) · [Stable v0.3.0](https://github.com/yavuzgta1/larp-nvidia/releases/tag/v0.3.0)
 
 ## Set up and play
 
-1. Download the **Windows x64 ZIP** and extract it into a writable folder.
-2. Open **Larp/larp-nvidia-launcher.exe**. In **Game executable**, browse to **game_scarlett_master.exe** in your game installation.
-3. Leave **Automatic** selected to use the detected graphics profile. If you already have saves, check **Save directory**. It defaults to `%LOCALAPPDATA%\victory\data`.
-4. Click **Play**. The launcher checks the runtime components and installs missing ones before starting the game. Allow time for the first launch to build the local cache.
+1. Download **larp-nvidia-v0.3.1-windows-x64.zip**, extract it into a writable folder, and open **Larp/larp-nvidia-launcher.exe**.
+2. In **Installation**, browse to **game_scarlett_master.exe** in your game folder. The save directory defaults to `%LOCALAPPDATA%\victory\data`. Choose your existing directory if your saves are elsewhere.
+3. In **Graphics**, review the detected adapter, memory and driver. **Apply recommended settings** chooses a starting profile for your hardware. To reproduce the reviewed RTX visual settings, select **Apply approved RTX storefront settings**.
+4. Choose **Play**. The launcher checks required components and fetches missing supported runtimes. Use **Set up / repair runtimes** to check these separately or **Warm pipelines** to preload known pipelines. First runs can take longer as the local cache fills.
 
-**Set up / repair** checks the installation without starting a session. **Warm pipelines** runs the renderer’s preload mode. **View log** opens the latest launcher run log. The cache lives in `%LOCALAPPDATA%\larp-nvidia\storefront-cache`.
+**Save settings** remembers your choices in the extracted folder. Each run takes a snapshot of its settings so changes you make during a session apply to the next launch. **View log** opens the last operation in the current launcher session. The default shader cache lives in `%LOCALAPPDATA%\larp-nvidia\storefront-cache`.
 
-## Graphics profiles
+## Graphics and hardware
 
-| | NVIDIA RTX | Compatibility |
+| | Recommended settings | Approved RTX storefront settings |
 | --- | --- | --- |
-| Render resolution | 2560 × 1440 | 1920 × 1080 |
-| Display resolution | 3840 × 2160 | 1920 × 1080 |
-| Reconstruction | DLSS Quality, preset K | Native |
-| Hardware ray tracing | On | Off |
-| Frame generation | Off by default, with 2× and 3× options | Off |
-| Frame rate cap | 60 FPS by default | 60 FPS by default |
+| Output | 1080p starting point, with higher RTX resolutions on suitable displays and memory configurations | 3840 × 2160 |
+| Reconstruction | DLSS Quality on RTX, native on other adapters | DLSS Quality, preset K, 2560 × 1440 input |
+| Hardware ray tracing | Enabled on RTX with sufficient reported RAM and VRAM | On |
+| Frame generation | Off | Off |
+| Frame rate cap | 60 FPS | 60 FPS |
 
-Automatic selects the RTX profile when it detects an NVIDIA RTX adapter and Compatibility otherwise. You can select either profile manually.
+**Apply native 1080p compatibility settings** selects 1920 × 1080 with native rendering and hardware ray tracing off. You can set custom output dimensions, DLAA or DLSS mode, model preset, ray tracing, Series S profile, frame cap, frame generation backend and multiplier. Feature support depends on the renderer, hardware, driver and installed libraries. **Advanced** includes language, VRAM and streaming budgets, and per-run `LARP_` or `VICTORY_` overrides. Apply a profile again to restore its graphics defaults.
+
+**Find and download applicable driver** queries Windows Update for display drivers matched to your hardware. Windows may already have the newest driver in its catalog. An administrator can confirm individual downloads. Standard accounts can open Optional Updates from the launcher. Driver installation is handled by Windows. Direct3D 12, NVIDIA Streamline and AMD FidelityFX graphics components are checked separately during runtime setup.
 
 ## Renderer
 
@@ -36,6 +37,6 @@ This renderer reached **23.3–27.0 rendered FPS** across five warm-cache sample
 
 ## Source and credits
 
-The Windows ZIP includes the launcher source. The separate renderer source ZIP corresponds to the bundled MiniXS executable. Earlier Windows downloads remain available. [Previous prereleases](https://github.com/yavuzgta1/larp-nvidia/releases)
+The Windows ZIP includes the launcher source and PowerShell scripts. The separate renderer source ZIP corresponds to the bundled MiniXS executable. Earlier Windows downloads remain available. [Previous prereleases](https://github.com/yavuzgta1/larp-nvidia/releases)
 
 larp-nvidia builds on VIctory, LARP and MiniXS. [VIctory](https://github.com/Marvisak/VIctory) · [LARP](https://github.com/gamingwithhomie/larp) · [MiniXS](https://github.com/Androtim/MiniXS)
